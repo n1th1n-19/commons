@@ -3,6 +3,7 @@
 <resources>
     <dimen name="ds_radius_card">12dp</dimen>
     <dimen name="ds_radius_field">10dp</dimen>
+    <dimen name="ds_radius_pill">28dp</dimen>
     <dimen name="ds_radius_alert">14dp</dimen>
     <dimen name="ds_text_large_title">34sp</dimen>
     <dimen name="ds_text_subhead">15sp</dimen>

@@ -41,11 +41,12 @@
     <FrameLayout
         android:id="@+id/search_bar_container"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="72dp"
         android:paddingStart="@dimen/activity_margin"
-        android:paddingTop="@dimen/medium_margin"
+        android:paddingTop="8dp"
         android:paddingEnd="@dimen/activity_margin"
-        android:paddingBottom="@dimen/medium_margin">
+        android:paddingBottom="8dp"
+        app:layout_scrollFlags="scroll|snap">
 
         <RelativeLayout
             android:id="@+id/toolbar_container"
