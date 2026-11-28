@@ -26,7 +26,10 @@ import org.daystack.commons.helpers.LICENSE_EXOPLAYER
 import org.daystack.commons.helpers.LICENSE_FILTERS
 import org.daystack.commons.helpers.LICENSE_GESTURE_VIEWS
 import org.daystack.commons.helpers.LICENSE_GIF_DRAWABLE
+import org.daystack.commons.helpers.LICENSE_DOTO
 import org.daystack.commons.helpers.LICENSE_GLIDE
+import org.daystack.commons.helpers.LICENSE_INTER
+import org.daystack.commons.helpers.LICENSE_SPACE_MONO
 import org.daystack.commons.helpers.LICENSE_GSON
 import org.daystack.commons.helpers.LICENSE_INDICATOR_FAST_SCROLL
 import org.daystack.commons.helpers.LICENSE_JODA
@@ -98,6 +101,9 @@ class LicenseActivity : BaseComposeActivity() {
             R.string.autofittextview_text,
             R.string.autofittextview_url
         ),
+        License(LICENSE_INTER, R.string.inter_title, R.string.inter_text, R.string.inter_url),
+        License(LICENSE_DOTO, R.string.doto_title, R.string.doto_text, R.string.doto_url),
+        License(LICENSE_SPACE_MONO, R.string.space_mono_title, R.string.space_mono_text, R.string.space_mono_url),
         License(LICENSE_ROBOLECTRIC, R.string.robolectric_title, R.string.robolectric_text, R.string.robolectric_url),
         License(LICENSE_ESPRESSO, R.string.espresso_title, R.string.espresso_text, R.string.espresso_url),
         License(LICENSE_GSON, R.string.gson_title, R.string.gson_text, R.string.gson_url),

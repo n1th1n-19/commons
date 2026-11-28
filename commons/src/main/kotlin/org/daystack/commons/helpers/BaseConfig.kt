@@ -236,7 +236,7 @@ open class BaseConfig(val context: Context) {
     val wasUseEnglishToggledFlow = ::wasUseEnglishToggled.asFlowNonNull()
 
     var isSystemThemeEnabled: Boolean
-        get() = prefs.getBoolean(IS_SYSTEM_THEME_ENABLED, isSPlus())
+        get() = prefs.getBoolean(IS_SYSTEM_THEME_ENABLED, false)
         set(isSystemThemeEnabled) = prefs.edit().putBoolean(IS_SYSTEM_THEME_ENABLED, isSystemThemeEnabled).apply()
 
     var wasCustomThemeSwitchDescriptionShown: Boolean
@@ -596,7 +596,7 @@ open class BaseConfig(val context: Context) {
 
     // Font customization
     var fontType: Int
-        get() = prefs.getInt(CUSTOM_FONT_TYPE, FONT_TYPE_SYSTEM_DEFAULT)
+        get() = prefs.getInt(CUSTOM_FONT_TYPE, FONT_TYPE_INTER)
         set(customFontType) = prefs.edit().putInt(CUSTOM_FONT_TYPE, customFontType).apply()
 
     var fontName: String

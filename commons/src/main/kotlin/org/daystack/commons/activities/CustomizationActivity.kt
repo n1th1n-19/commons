@@ -35,6 +35,7 @@ import org.daystack.commons.helpers.APP_ICON_IDS
 import org.daystack.commons.helpers.APP_LAUNCHER_NAME
 import org.daystack.commons.helpers.DARK_GREY
 import org.daystack.commons.helpers.FONT_TYPE_CUSTOM
+import org.daystack.commons.helpers.FONT_TYPE_INTER
 import org.daystack.commons.helpers.FONT_TYPE_MONOSPACE
 import org.daystack.commons.helpers.FONT_TYPE_SYSTEM_DEFAULT
 import org.daystack.commons.helpers.FontHelper
@@ -512,12 +513,14 @@ class CustomizationActivity : BaseSimpleActivity() {
         binding.customizationFont.text = when (curFontType) {
             FONT_TYPE_MONOSPACE -> getString(R.string.font_monospace)
             FONT_TYPE_CUSTOM -> curFontFileName.ifEmpty { getString(R.string.select_font_file) }
+            FONT_TYPE_INTER -> getString(R.string.font_inter)
             else -> getString(R.string.system_default)
         }
     }
 
     private fun fontPickerClicked() {
         val items = arrayListOf(
+            RadioItem(FONT_TYPE_INTER, getString(R.string.font_inter)),
             RadioItem(FONT_TYPE_SYSTEM_DEFAULT, getString(R.string.system_default)),
             RadioItem(FONT_TYPE_MONOSPACE, getString(R.string.font_monospace)),
             RadioItem(FONT_TYPE_CUSTOM, getString(R.string.select_font_file))

@@ -15,6 +15,7 @@ import org.daystack.commons.compose.theme.model.Theme
 import org.daystack.commons.compose.theme.model.Theme.Companion.systemDefaultMaterialYou
 import org.daystack.commons.extensions.getContrastColor
 import org.daystack.commons.helpers.FONT_TYPE_CUSTOM
+import org.daystack.commons.helpers.FONT_TYPE_INTER
 import org.daystack.commons.helpers.FONT_TYPE_MONOSPACE
 import org.daystack.commons.helpers.FontHelper
 import org.daystack.commons.helpers.isSPlus
@@ -120,7 +121,7 @@ private fun getCustomTypography(context: Context): Typography {
     
     val fontFamily = when (fontType) {
         FONT_TYPE_MONOSPACE -> FontFamily.Monospace
-        FONT_TYPE_CUSTOM -> {
+        FONT_TYPE_CUSTOM, FONT_TYPE_INTER -> {
             val typeface = FontHelper.getTypeface(context)
             FontFamily(Typeface(typeface))
         }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ds_bg_grouped">#FF000000</color>
+    <color name="ds_bg_card">#FF1C1C1E</color>
+    <color name="ds_bg_card_pressed">#FF2C2C2E</color>
+    <color name="ds_bg_field">#3D767680</color>
+    <color name="ds_label">#FFFFFFFF</color>
+    <color name="ds_label_secondary">#99EBEBF5</color>
+    <color name="ds_label_tertiary">#4DEBEBF5</color>
+    <color name="ds_separator">#99545458</color>
+    <color name="ds_accent">#FFFFFFFF</color>
+    <color name="ds_accent_text">#FFFFFFFF</color>
+    <color name="ds_green">#FF30D158</color>
+    <color name="ds_on_green">#FF000000</color>
+    <color name="ds_red">#FFFF453A</color>
+    <color name="ds_blue_msg">#FF0A84FF</color>
+    <color name="ds_blue_accent">#FF0A84FF</color>
+    <color name="ds_blue_accent_text">#FF0A84FF</color>
+</resources>

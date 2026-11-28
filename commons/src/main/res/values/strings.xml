@@ -695,6 +695,7 @@
     <string name="font">Font</string>
     <string name="app_font">App font</string>
     <string name="font_monospace">Monospace</string>
+    <string name="font_inter">Inter</string>
     <string name="select_font_file">Select font file…</string>
     <string name="invalid_font_file">Invalid font file</string>
     <string name="small">Small</string>
@@ -1088,4 +1089,7 @@
 
     <!-- Description of our developer profile on Google Play, it can have max 140 characters -->
     <string name="developer_description">A group of simple, open source Android apps with customizable widgets, without ads and unnecessary permissions.</string>
+    <string name="inter_title">Inter typeface</string>
+    <string name="doto_title">Doto typeface</string>
+    <string name="space_mono_title">Space Mono typeface</string>
 </resources>

@@ -27,11 +27,11 @@
     <color name="theme_dark_red_primary_color">@color/md_red_700</color>
 
     <!-- Default values -->
-    <color name="default_text_color">@color/theme_dark_text_color</color>
-    <color name="default_background_color">@color/theme_dark_background_color</color>
-    <color name="default_primary_color">@color/color_primary</color>
+    <color name="default_text_color">@color/ds_label</color>
+    <color name="default_background_color">@color/ds_bg_grouped</color>
+    <color name="default_primary_color">@color/ds_accent</color>
     <color name="default_app_icon_color">@color/color_primary</color>
-    <color name="default_accent_color">@color/color_primary</color>
+    <color name="default_accent_color">@color/ds_accent_text</color>
     <color name="default_widget_bg_color">#AA000000</color>
     <color name="default_widget_text_color">@color/color_primary</color>
 

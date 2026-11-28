@@ -2,6 +2,8 @@ package org.daystack.commons.helpers
 
 import android.content.Context
 import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
+import org.daystack.commons.R
 import org.daystack.commons.extensions.baseConfig
 import org.daystack.commons.extensions.isCredentialStorageAvailable
 import java.io.File
@@ -31,6 +33,7 @@ object FontHelper {
         cachedTypeface = when (actualFontType) {
             FONT_TYPE_MONOSPACE -> Typeface.MONOSPACE
             FONT_TYPE_CUSTOM -> loadCustomFont(context, actualFontFileName)
+            FONT_TYPE_INTER -> ResourcesCompat.getFont(context, R.font.inter) ?: Typeface.DEFAULT
             else -> Typeface.DEFAULT
         }
         return cachedTypeface!!

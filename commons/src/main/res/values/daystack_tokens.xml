@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- daystack design tokens, light. Dark values are in values-night/daystack_tokens.xml.
+     Android hex is #AARRGGBB (alpha first). See DESIGN.md in the Phone repo. -->
+<resources>
+    <color name="ds_bg_grouped">#FFF2F2F7</color>
+    <color name="ds_bg_card">#FFFFFFFF</color>
+    <color name="ds_bg_card_pressed">#FFE5E5EA</color>
+    <color name="ds_bg_field">#1F767680</color>
+    <color name="ds_label">#FF000000</color>
+    <color name="ds_label_secondary">#CC3C3C43</color>
+    <color name="ds_label_tertiary">#4D3C3C43</color>
+    <color name="ds_separator">#4A3C3C43</color>
+    <!-- Default accent is Mono: the label color. -->
+    <color name="ds_accent">#FF000000</color>
+    <color name="ds_accent_text">#FF000000</color>
+    <color name="ds_green">#FF1F7F36</color>
+    <color name="ds_on_green">#FFFFFFFF</color>
+    <color name="ds_red">#FFD71921</color>
+    <color name="ds_blue_msg">#FF007AFF</color>
+    <!-- Optional blue accent -->
+    <color name="ds_blue_accent">#FF007AFF</color>
+    <color name="ds_blue_accent_text">#FF0066CC</color>
+</resources>

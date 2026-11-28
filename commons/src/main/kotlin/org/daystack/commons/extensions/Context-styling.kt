@@ -15,7 +15,7 @@ import com.google.android.material.color.MaterialColors
 import org.daystack.commons.R
 import org.daystack.commons.helpers.DARK_GREY
 import org.daystack.commons.helpers.FONT_TYPE_CUSTOM
-import org.daystack.commons.helpers.FONT_TYPE_SYSTEM_DEFAULT
+import org.daystack.commons.helpers.FONT_TYPE_INTER
 import org.daystack.commons.helpers.FontHelper
 import org.daystack.commons.helpers.appIconColorStrings
 import org.daystack.commons.helpers.ensureBackgroundThread
@@ -146,7 +146,7 @@ fun Context.validateFontSettings() {
     if (baseConfig.fontType == FONT_TYPE_CUSTOM) {
         val typeface = FontHelper.getTypeface(this)
         if (typeface == Typeface.DEFAULT) {
-            baseConfig.fontType = FONT_TYPE_SYSTEM_DEFAULT
+            baseConfig.fontType = FONT_TYPE_INTER
             baseConfig.fontName = ""
             FontHelper.clearCache()
         }
