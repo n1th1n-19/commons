@@ -43,9 +43,7 @@ import androidx.fragment.app.FragmentActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.daystack.commons.R
 import org.daystack.commons.activities.BaseSimpleActivity
-import org.daystack.commons.compose.extensions.DEVELOPER_PLAY_STORE_URL
 import org.daystack.commons.databinding.DialogTitleBinding
-import org.daystack.commons.dialogs.AppSideloadedDialog
 import org.daystack.commons.dialogs.ConfirmationAdvancedDialog
 import org.daystack.commons.dialogs.ConfirmationDialog
 import org.daystack.commons.dialogs.CustomIntervalPickerDialog
@@ -58,8 +56,6 @@ import org.daystack.commons.helpers.CREATE_DOCUMENT_SDK_30
 import org.daystack.commons.helpers.EXTRA_SHOW_ADVANCED
 import org.daystack.commons.helpers.IS_FROM_GALLERY
 import org.daystack.commons.helpers.MINUTE_SECONDS
-import org.daystack.commons.helpers.MyContentProvider.COL_LAST_UPDATED_TS
-import org.daystack.commons.helpers.MyContentProvider.MY_CONTENT_URI
 import org.daystack.commons.helpers.OPEN_DOCUMENT_TREE_FOR_SDK_30
 import org.daystack.commons.helpers.OPEN_DOCUMENT_TREE_OTG
 import org.daystack.commons.helpers.OPEN_DOCUMENT_TREE_SD
@@ -69,8 +65,6 @@ import org.daystack.commons.helpers.PROTECTION_FINGERPRINT
 import org.daystack.commons.helpers.REAL_FILE_PATH
 import org.daystack.commons.helpers.REQUEST_EDIT_IMAGE
 import org.daystack.commons.helpers.REQUEST_SET_AS
-import org.daystack.commons.helpers.SIDELOADING_FALSE
-import org.daystack.commons.helpers.SIDELOADING_TRUE
 import org.daystack.commons.helpers.SILENT
 import org.daystack.commons.helpers.ensureBackgroundThread
 import org.daystack.commons.helpers.isOnMainThread
@@ -125,7 +119,6 @@ fun Activity.appLaunched(appId: String) {
     }
 
     baseConfig.appRunCount++
-    showAutomaticSupportPromptIfEligible()
 }
 
 fun Activity.isAppInstalledOnSDCard(): Boolean = try {
@@ -383,15 +376,6 @@ fun BaseSimpleActivity.showOTGPermissionDialog(path: String) {
     }
 }
 
-fun Activity.launchPurchaseThankYouIntent() {
-    hideKeyboard()
-    launchViewIntent(getString(R.string.thank_you_url))
-}
-
-fun Activity.launchMoreAppsFromUsIntent() {
-    launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-}
-
 fun Activity.launchViewIntent(id: Int) = launchViewIntent(getString(id))
 
 fun Activity.launchViewIntent(url: String) {
@@ -407,15 +391,6 @@ fun Activity.launchViewIntent(url: String) {
                 showErrorToast(e)
             }
         }
-    }
-}
-
-fun Activity.launchAppRatingPage() {
-    hideKeyboard()
-    try {
-        launchViewIntent("market://details?id=${packageName.removeSuffix(".debug")}")
-    } catch (ignored: ActivityNotFoundException) {
-        launchViewIntent(getStoreUrl())
     }
 }
 
@@ -1495,17 +1470,6 @@ fun Activity.handleLockedFolderOpening(path: String, callback: (success: Boolean
     }
 }
 
-fun Activity.updateGlobalConfig(contentValues: ContentValues) {
-    ensureBackgroundThread {
-        try {
-            contentValues.put(COL_LAST_UPDATED_TS, System.currentTimeMillis() / 1000)
-            applicationContext.contentResolver.update(MY_CONTENT_URI, contentValues, null, null)
-        } catch (e: Exception) {
-            showErrorToast(e)
-        }
-    }
-}
-
 fun Activity.setupDialogStuff(
     view: View,
     dialog: AlertDialog.Builder,
@@ -1727,50 +1691,6 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
             showErrorToast(e)
             callback(ArrayList())
         }
-    }
-}
-
-fun BaseSimpleActivity.showModdedAppWarning() {
-    val label =
-        "You are using a fake version of the app. For your own safety " +
-                "download the original one from the daystack repository. Thanks"
-    ConfirmationDialog(
-        activity = this,
-        message = label,
-        positive = R.string.ok,
-        negative = 0
-    ) {
-        launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-    }
-}
-
-fun Activity.checkAppSideloading(): Boolean {
-    val isSideloaded = when (baseConfig.appSideloadingStatus) {
-        SIDELOADING_TRUE -> true
-        SIDELOADING_FALSE -> false
-        else -> isAppSideloaded()
-    }
-
-    baseConfig.appSideloadingStatus = if (isSideloaded) SIDELOADING_TRUE else SIDELOADING_FALSE
-    if (isSideloaded) {
-        showSideloadingDialog()
-    }
-
-    return isSideloaded
-}
-
-fun Activity.isAppSideloaded(): Boolean {
-    return try {
-        getDrawable(R.drawable.ic_camera_vector)
-        false
-    } catch (e: Exception) {
-        true
-    }
-}
-
-fun Activity.showSideloadingDialog() {
-    AppSideloadedDialog(this) {
-        finish()
     }
 }
 

@@ -89,7 +89,6 @@ import org.daystack.commons.extensions.openDeviceSettings
 import org.daystack.commons.extensions.openNotificationSettings
 import org.daystack.commons.extensions.random
 import org.daystack.commons.extensions.showErrorToast
-import org.daystack.commons.extensions.showModdedAppWarning
 import org.daystack.commons.extensions.storeAndroidTreeUri
 import org.daystack.commons.extensions.toast
 import org.daystack.commons.extensions.updateOTGPathFromPartition
@@ -194,12 +193,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         useBinaryStorageUnits = baseConfig.useBinaryStorageUnits
         WindowCompat.enableEdgeToEdge(window)
         registerBackPressedCallback()
-
-        if (!packageName.startsWith("org.daystack.", true)) {
-            if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
-                showModdedAppWarning()
-            }
-        }
     }
 
     private fun installFontInflaterFactory() {
@@ -649,13 +642,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     fun startCustomizationActivity() {
-        if (!packageName.contains("yfissof".reversed(), true)) {
-            if (baseConfig.appRunCount > 100) {
-                showModdedAppWarning()
-                return
-            }
-        }
-
         Intent(applicationContext, CustomizationActivity::class.java).apply {
             putExtra(APP_ICON_IDS, getAppIconIDs())
             putExtra(APP_LAUNCHER_NAME, getAppLauncherName())

@@ -3,8 +3,6 @@
     <string name="pro">Pro</string>
     <string name="daystack_commons">daystack Commons</string>
     <string name="progress">%1$s / %2$s</string>
-    <string name="donate_url"></string>
-    <string name="thank_you_url">https://play.google.com/store/apps/details?id=org.daystack.thankyou</string>
     <string name="a_m">am</string>
     <string name="p_m">pm</string>
     <string name="material_you">Material You</string>
@@ -26,29 +24,15 @@
     <string name="simple_music_player">daystack Music Player</string>
     <string name="simple_notes">daystack Notes</string>
     <string name="simple_sms_messenger">daystack SMS Messenger</string>
-    <string name="simple_thank_you">daystack Thank You</string>
     <string name="simple_voice_recorder">daystack Voice Recorder</string>
 
     <!-- About -->
     <string name="two_string_placeholder">%1$s%2$s</string>
     <string name="my_website">\nhttps://github.com/n1th1n-19/phone</string>
-    <string name="my_email"></string>
-    <string name="my_fake_email"></string>
     <string name="reddit">Reddit</string>
     <string name="telegram">Telegram</string>
     <string name="github">GitHub</string>
     <string name="viber">Viber</string>
-
-    <!-- Donation options -->
-    <string name="github_sponsors">GitHub Sponsors</string>
-    <string name="liberapay">Liberapay</string>
-    <string name="opencollective">Open Collective</string>
-    <string name="patreon">Patreon</string>
-    <string name="paypal">PayPal</string>
-    <string name="bitcoin_btc">Bitcoin (BTC)</string>
-    <string name="ethereum_eth">Ethereum (ETH)</string>
-    <string name="monero_xmr">Monero (XMR)</string>
-    <string name="tron_trx">Tron (TRX)</string>
 
     <!-- Contributors -->
     <string name="contributors_developers">Aga-C, AlbertoPellitteri, Alfavio, connyduck, correia55, dagkalis, DaPa, ForgottenUmbrella, KryptKode, naveensingh, qwertyfinger</string>

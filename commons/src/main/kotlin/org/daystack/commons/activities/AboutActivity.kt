@@ -15,7 +15,6 @@ import android.os.Looper
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import org.daystack.commons.R
@@ -29,11 +28,6 @@ import org.daystack.commons.compose.screens.SocialSection
 import org.daystack.commons.compose.theme.AppThemeSurface
 import org.daystack.commons.dialogs.ConfirmationAdvancedAlertDialog
 import org.daystack.commons.extensions.baseConfig
-import org.daystack.commons.extensions.getStoreUrl
-import org.daystack.commons.extensions.isThankYouInstalled
-import org.daystack.commons.extensions.launchAppRatingPage
-import org.daystack.commons.extensions.launchMoreAppsFromUsIntent
-import org.daystack.commons.extensions.launchPurchaseThankYouIntent
 import org.daystack.commons.extensions.launchViewIntent
 import org.daystack.commons.extensions.showErrorToast
 import org.daystack.commons.extensions.toast
@@ -63,38 +57,24 @@ class AboutActivity : BaseComposeActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdgeSimple()
         setContent {
-            val context = LocalContext.current
-            val resources = context.resources
             AppThemeSurface {
-                val showGoogleRelations =
-                    remember { resources.getBoolean(R.bool.is_google_play_build) }
                 val showGithubRelations = showGithubRelations()
-                val showDonationLinks = false
-                val onEmailClickAlertDialogState = getOnEmailClickAlertDialogState()
                 AboutScreen(
                     goBack = ::finish,
                     helpUsSection = {
                         HelpUsSection(
-                            onRateThisAppClick = ::onRateThisAppClick,
-                            onInviteClick = ::onInviteClick,
-                            onContributorsClick = ::onContributorsClick,
-                            showDonate = showDonationLinks,
-                            onDonateClick = ::onDonateClick,
-                            showInvite = false,
-                            showRateUs = false
+                            onContributorsClick = ::onContributorsClick
                         )
                     },
                     aboutSection = {
                         val setupFAQ = showFAQ()
-                        if (setupFAQ || showGithubRelations) {
-                            AboutSection(
-                                setupFAQ = setupFAQ,
-                                setupKnownIssues = showGithubRelations,
-                                onFAQClick = ::launchFAQActivity,
-                                onKnownIssuesClick = ::launchIssueTracker,
-                                onEmailClick = ::onBasedOnClick
-                            )
-                        }
+                        AboutSection(
+                            setupFAQ = setupFAQ,
+                            setupKnownIssues = showGithubRelations,
+                            onFAQClick = ::launchFAQActivity,
+                            onKnownIssuesClick = ::launchIssueTracker,
+                            onBasedOnClick = ::onBasedOnClick
+                        )
                     },
                     socialSection = {
                         SocialSection(
@@ -104,8 +84,6 @@ class AboutActivity : BaseComposeActivity() {
                 ) {
                     val (versionName, packageName) = getPackageInfo()
                     OtherSection(
-                        showMoreApps = false,
-                        onMoreAppsClick = ::launchMoreAppsFromUsIntent,
                         onPrivacyPolicyClick = ::onPrivacyPolicyClick,
                         onLicenseClick = ::onLicenseClick,
                         versionName = versionName,
@@ -138,39 +116,6 @@ class AboutActivity : BaseComposeActivity() {
         return Pair(fullVersion, packageName)
     }
 
-    @Composable
-    private fun getOnEmailClickAlertDialogState() =
-        rememberAlertDialogState().apply {
-            DialogMember {
-                ConfirmationAdvancedAlertDialog(
-                    alertDialogState = this,
-                    message = "${getString(R.string.before_asking_question_read_faq)}\n\n${getString(R.string.make_sure_latest)}",
-                    messageId = null,
-                    positive = R.string.read_faq,
-                    negative = R.string.skip
-                ) { success ->
-                    if (success) {
-                        launchFAQActivity()
-                    } else {
-                        launchEmailIntent()
-                    }
-                }
-            }
-        }
-
-    private fun onEmailClick(
-        showConfirmationAdvancedDialog: () -> Unit,
-    ) {
-        if (intent.getBooleanExtra(SHOW_FAQ_BEFORE_MAIL, false)
-            && !baseConfig.wasBeforeAskingShown
-        ) {
-            baseConfig.wasBeforeAskingShown = true
-            showConfirmationAdvancedDialog()
-        } else {
-            launchEmailIntent()
-        }
-    }
-
     private fun launchFAQActivity() {
         val faqItems = intent.getSerializableExtra(APP_FAQ) as ArrayList<FAQItem>
         Intent(applicationContext, FAQActivity::class.java).apply {
@@ -190,75 +135,9 @@ class AboutActivity : BaseComposeActivity() {
         )
     }
 
-    private fun launchEmailIntent() {
-        val appVersion = getString(R.string.app_version, intent.getStringExtra(APP_VERSION_NAME))
-        val deviceOS = getString(R.string.device_os, Build.VERSION.RELEASE)
-        val newline = "\n"
-        val separator = "------------------------------"
-        val body = "$appVersion$newline$deviceOS$newline$separator$newline$newline"
-
-        val address = if (packageName.startsWith("org.daystack")) {
-            getString(R.string.my_email)
-        } else {
-            getString(R.string.my_fake_email)
-        }
-
-        val selectorIntent = Intent(ACTION_SENDTO)
-            .setData("mailto:$address".toUri())
-        val emailIntent = Intent(ACTION_SEND).apply {
-            putExtra(EXTRA_EMAIL, arrayOf(address))
-            putExtra(EXTRA_SUBJECT, appName)
-            putExtra(EXTRA_TEXT, body)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            selector = selectorIntent
-        }
-
-        try {
-            startActivity(emailIntent)
-        } catch (e: ActivityNotFoundException) {
-            val chooser = createChooser(emailIntent, getString(R.string.send_email))
-            try {
-                startActivity(chooser)
-            } catch (e: Exception) {
-                toast(R.string.no_email_client_found)
-            }
-        } catch (e: Exception) {
-            showErrorToast(e)
-        }
-    }
-
-    private fun onRateThisAppClick() {
-        launchAppRatingPage()
-    }
-
-    private fun onInviteClick() {
-        val storeUrl = when {
-            resources.getBoolean(R.bool.is_google_play_build) -> getStoreUrl()
-            else -> getGithubUrl()
-        }
-
-        val text = String.format(getString(R.string.share_text), appName, storeUrl)
-        Intent().apply {
-            action = ACTION_SEND
-            putExtra(EXTRA_SUBJECT, appName)
-            putExtra(EXTRA_TEXT, text)
-            type = "text/plain"
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(createChooser(this, getString(R.string.invite_via)))
-        }
-    }
-
     private fun onContributorsClick() {
         val intent = Intent(applicationContext, ContributorsActivity::class.java)
         startActivity(intent)
-    }
-
-    private fun onDonateClick() {
-        if (resources.getBoolean(R.bool.is_google_play_build)) {
-            launchPurchaseThankYouIntent()
-        } else {
-            startActivity(Intent(applicationContext, DonationActivity::class.java))
-        }
     }
 
     private fun onGithubClick() {

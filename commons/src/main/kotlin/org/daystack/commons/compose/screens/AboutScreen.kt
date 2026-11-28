@@ -38,13 +38,7 @@ internal fun AboutScreen(
 
 @Composable
 internal fun HelpUsSection(
-    onRateThisAppClick: () -> Unit,
-    onInviteClick: () -> Unit,
     onContributorsClick: () -> Unit,
-    showRateUs: Boolean,
-    showInvite: Boolean,
-    showDonate: Boolean,
-    onDonateClick: () -> Unit,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -52,35 +46,11 @@ internal fun HelpUsSection(
             modifier = titleStartPadding
         )
     }) {
-        if (showRateUs) {
-            TwoLinerTextItem(
-                text = stringResource(id = R.string.rate_this_app),
-                icon = R.drawable.ic_star_outline_vector,
-                click = onRateThisAppClick
-            )
-        }
-
-        if (showInvite) {
-            TwoLinerTextItem(
-                text = stringResource(id = R.string.invite_friends),
-                icon = R.drawable.ic_share_outline_vector,
-                click = onInviteClick
-            )
-        }
-
         TwoLinerTextItem(
             click = onContributorsClick,
             text = stringResource(id = R.string.contributors),
             icon = R.drawable.ic_groups_outline_vector
         )
-
-        if (showDonate) {
-            TwoLinerTextItem(
-                click = onDonateClick,
-                text = stringResource(id = R.string.donate_to_daystack),
-                icon = R.drawable.ic_donate_outline_vector
-            )
-        }
 
         SettingsHorizontalDivider()
     }
@@ -88,8 +58,6 @@ internal fun HelpUsSection(
 
 @Composable
 internal fun OtherSection(
-    showMoreApps: Boolean,
-    onMoreAppsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onLicenseClick: () -> Unit,
     versionName: String,
@@ -102,14 +70,6 @@ internal fun OtherSection(
             modifier = titleStartPadding
         )
     }) {
-        if (showMoreApps) {
-            TwoLinerTextItem(
-                click = onMoreAppsClick,
-                text = stringResource(id = R.string.more_daystack_apps),
-                icon = R.drawable.ic_apps_vector
-            )
-        }
-
         TwoLinerTextItem(
             click = onPrivacyPolicyClick,
             text = stringResource(id = R.string.privacy_policy),
@@ -140,7 +100,7 @@ internal fun AboutSection(
     setupKnownIssues: Boolean,
     onFAQClick: () -> Unit,
     onKnownIssuesClick: () -> Unit,
-    onEmailClick: () -> Unit,
+    onBasedOnClick: () -> Unit,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -165,7 +125,7 @@ internal fun AboutSection(
         }
 
         TwoLinerTextItem(
-            click = onEmailClick,
+            click = onBasedOnClick,
             text = stringResource(id = R.string.based_on_fossify),
             icon = R.drawable.ic_contact_support_outline_vector
         )
@@ -231,13 +191,7 @@ private fun AboutScreenPreview() {
             goBack = {},
             helpUsSection = {
                 HelpUsSection(
-                    onRateThisAppClick = {},
-                    onInviteClick = {},
-                    onContributorsClick = {},
-                    showRateUs = true,
-                    showInvite = true,
-                    showDonate = true,
-                    onDonateClick = {}
+                    onContributorsClick = {}
                 )
             },
             aboutSection = {
@@ -246,7 +200,7 @@ private fun AboutScreenPreview() {
                     setupKnownIssues = true,
                     onFAQClick = {},
                     onKnownIssuesClick = {},
-                    onEmailClick = {})
+                    onBasedOnClick = {})
             },
             socialSection = {
                 SocialSection(
@@ -255,8 +209,6 @@ private fun AboutScreenPreview() {
             }
         ) {
             OtherSection(
-                showMoreApps = true,
-                onMoreAppsClick = {},
                 onPrivacyPolicyClick = {},
                 onLicenseClick = {},
                 versionName = "5.0.4",

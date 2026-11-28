@@ -2,11 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <queries>
-        <package android:name="org.daystack.thankyou.debug" />
-        <package android:name="org.daystack.thankyou" />
-    </queries>
-
     <uses-feature
         android:name="android.hardware.faketouch"
         android:required="false" />
@@ -27,8 +22,6 @@
     <uses-permission
         android:name="com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
         tools:node="remove" />
-
-    <uses-permission android:name="org.daystack.android.permission.WRITE_GLOBAL_SETTINGS" />
 
     <application android:supportsRtl="true">
         <provider
@@ -70,21 +63,7 @@
             android:label="@string/manage_blocked_numbers" />
 
         <activity
-            android:name=".activities.DonationActivity"
-            android:exported="false"
-            android:label="@string/donate_to_daystack" />
-
-        <activity
             android:name=".activities.AppLockActivity"
             android:exported="false" />
-
-        <receiver
-            android:name=".receivers.DaystackBroadcastReceiver"
-            android:exported="true"
-            tools:ignore="ExportedReceiver">
-            <intent-filter>
-                <action android:name="org.daystack.android.GLOBAL_CONFIG_UPDATED" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

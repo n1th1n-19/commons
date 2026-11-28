@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "daystack-commons"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-include(":commons", ":samples")
+include(":commons")

@@ -78,8 +78,6 @@ import org.daystack.commons.helpers.MINUTE_SECONDS
 import org.daystack.commons.helpers.MONDAY_BIT
 import org.daystack.commons.helpers.MONTH_SECONDS
 import org.daystack.commons.helpers.MyContactsContentProvider
-import org.daystack.commons.helpers.MyContentProvider
-import org.daystack.commons.helpers.MyContentProvider.PERMISSION_WRITE_GLOBAL_SETTINGS
 import org.daystack.commons.helpers.PERMISSION_ACCESS_COARSE_LOCATION
 import org.daystack.commons.helpers.PERMISSION_ACCESS_FINE_LOCATION
 import org.daystack.commons.helpers.PERMISSION_CALL_PHONE
@@ -133,7 +131,6 @@ import java.util.Date
 import java.util.Locale
 import androidx.core.net.toUri
 import org.daystack.commons.helpers.FontHelper
-import org.daystack.commons.helpers.ThankYouApp
 import org.daystack.commons.helpers.isPiePlus
 import kotlin.math.roundToInt
 
@@ -542,8 +539,6 @@ fun Context.getSizeFromContentUri(uri: Uri): Long {
     return 0L
 }
 
-fun Context.getMyContentProviderCursorLoader() = CursorLoader(this, MyContentProvider.MY_CONTENT_URI, null, null, null, null)
-
 fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean) = try {
     val getFavoritesOnly = if (favoritesOnly) "1" else "0"
     val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
@@ -575,29 +570,6 @@ fun Context.getUriMimeType(path: String, newUri: Uri): String {
     }
     return mimeType
 }
-
-fun Context.isThankYouInstalled() = isPackageInstalled(ThankYouApp.PACKAGE_NAME)
-
-fun Context.isThankYouFontsSupported(): Boolean {
-    return try {
-        val thankYouAppInfo = packageManager.getPackageInfo(ThankYouApp.PACKAGE_NAME, 0)
-        if (isPiePlus()) {
-            thankYouAppInfo.longVersionCode >= ThankYouApp.MIN_VERSION_CODE_FOR_FONTS
-        } else {
-            @Suppress("DEPRECATION")
-            thankYouAppInfo.versionCode >= ThankYouApp.MIN_VERSION_CODE_FOR_FONTS
-        }
-    } catch (_: Exception) {
-        false
-    }
-}
-
-fun Context.canAccessGlobalConfig(): Boolean {
-    return isThankYouInstalled() && ContextCompat.checkSelfPermission(this, PERMISSION_WRITE_GLOBAL_SETTINGS) == PERMISSION_GRANTED
-}
-
-// All features are always unlocked in daystack.
-fun Context.hasThankYouUnlock(): Boolean = true
 
 fun Context.isPackageInstalled(pkgName: String): Boolean {
     return try {
@@ -820,8 +792,6 @@ fun Context.saveExifRotation(exif: ExifInterface, degrees: Int) {
 }
 
 fun Context.getLaunchIntent() = packageManager.getLaunchIntentForPackage(baseConfig.appId)
-
-fun Context.getStoreUrl() = "https://play.google.com/store/apps/details?id=${packageName.removeSuffix(".debug")}"
 
 fun Context.getTimeFormat() = if (baseConfig.use24HourFormat) TIME_FORMAT_24 else TIME_FORMAT_12
 

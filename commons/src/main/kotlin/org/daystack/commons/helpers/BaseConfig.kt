@@ -29,18 +29,6 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(APP_RUN_COUNT, 0)
         set(appRunCount) = prefs.edit().putInt(APP_RUN_COUNT, appRunCount).apply()
 
-    var supportPromptFirstLaunchTimestamp: Long
-        get() = prefs.getLong(SUPPORT_PROMPT_FIRST_LAUNCH_TIMESTAMP, 0L)
-        set(timestamp) = prefs.edit().putLong(SUPPORT_PROMPT_FIRST_LAUNCH_TIMESTAMP, timestamp).apply()
-
-    var wasRatePromptShown: Boolean
-        get() = prefs.getBoolean(WAS_RATE_PROMPT_SHOWN, prefs.getBoolean(WAS_RATE_PROMPT_ACCEPTED, false))
-        set(wasShown) = prefs.edit().putBoolean(WAS_RATE_PROMPT_SHOWN, wasShown).apply()
-
-    var wasDonationPromptShown: Boolean
-        get() = prefs.getBoolean(WAS_DONATION_PROMPT_SHOWN, false)
-        set(wasShown) = prefs.edit().putBoolean(WAS_DONATION_PROMPT_SHOWN, wasShown).apply()
-
     var lastVersion: Int
         get() = prefs.getInt(LAST_VERSION, 0)
         set(lastVersion) = prefs.edit().putInt(LAST_VERSION, lastVersion).apply()
@@ -247,10 +235,6 @@ open class BaseConfig(val context: Context) {
 
     val wasUseEnglishToggledFlow = ::wasUseEnglishToggled.asFlowNonNull()
 
-    var isGlobalThemeEnabled: Boolean
-        get() = prefs.getBoolean(IS_GLOBAL_THEME_ENABLED, false)
-        set(isGlobalThemeEnabled) = prefs.edit().putBoolean(IS_GLOBAL_THEME_ENABLED, isGlobalThemeEnabled).apply()
-
     var isSystemThemeEnabled: Boolean
         get() = prefs.getBoolean(IS_SYSTEM_THEME_ENABLED, isSPlus())
         set(isSystemThemeEnabled) = prefs.edit().putBoolean(IS_SYSTEM_THEME_ENABLED, isSystemThemeEnabled).apply()
@@ -291,10 +275,6 @@ open class BaseConfig(val context: Context) {
     }
 
     fun hasCustomSorting(path: String) = prefs.contains(SORT_FOLDER_PREFIX + path.lowercase(Locale.getDefault()))
-
-    var hadThankYouInstalled: Boolean
-        get() = prefs.getBoolean(HAD_THANK_YOU_INSTALLED, false)
-        set(hadThankYouInstalled) = prefs.edit().putBoolean(HAD_THANK_YOU_INSTALLED, hadThankYouInstalled).apply()
 
     var skipDeleteConfirmation: Boolean
         get() = prefs.getBoolean(SKIP_DELETE_CONFIRMATION, false)
@@ -383,10 +363,6 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getBoolean(WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN, false)
         set(wasAppIconCustomizationWarningShown) = prefs.edit().putBoolean(WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN, wasAppIconCustomizationWarningShown)
             .apply()
-
-    var appSideloadingStatus: Int
-        get() = prefs.getInt(APP_SIDELOADING_STATUS, SIDELOADING_UNCHECKED)
-        set(appSideloadingStatus) = prefs.edit().putInt(APP_SIDELOADING_STATUS, appSideloadingStatus).apply()
 
     var dateFormat: String
         get() = prefs.getString(DATE_FORMAT, getDefaultDateFormat())!!

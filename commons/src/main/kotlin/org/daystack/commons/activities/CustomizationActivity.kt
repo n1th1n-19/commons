@@ -13,12 +13,10 @@ import org.daystack.commons.dialogs.ColorPickerDialog
 import org.daystack.commons.dialogs.ConfirmationAdvancedDialog
 import org.daystack.commons.dialogs.ConfirmationDialog
 import org.daystack.commons.dialogs.LineColorPickerDialog
-import org.daystack.commons.dialogs.PurchaseThankYouDialog
 import org.daystack.commons.dialogs.RadioGroupDialog
 import org.daystack.commons.extensions.applyFontToViewRecursively
 import org.daystack.commons.extensions.baseConfig
 import org.daystack.commons.extensions.beVisibleIf
-import org.daystack.commons.extensions.canAccessGlobalConfig
 import org.daystack.commons.extensions.checkAppIconColor
 import org.daystack.commons.extensions.getColoredMaterialStatusBarColor
 import org.daystack.commons.extensions.getContrastColor
@@ -28,16 +26,11 @@ import org.daystack.commons.extensions.getProperTextColor
 import org.daystack.commons.extensions.getThemeId
 import org.daystack.commons.extensions.isDynamicTheme
 import org.daystack.commons.extensions.isFontFile
-import org.daystack.commons.extensions.hasThankYouUnlock
-import org.daystack.commons.extensions.isThankYouFontsSupported
 import org.daystack.commons.extensions.isSystemInDarkMode
-import org.daystack.commons.extensions.isThankYouInstalled
 import org.daystack.commons.extensions.setFillWithStroke
 import org.daystack.commons.extensions.toast
-import org.daystack.commons.extensions.updateGlobalConfig
 import org.daystack.commons.extensions.value
 import org.daystack.commons.extensions.viewBinding
-import org.daystack.commons.extensions.withGlobalConfig
 import org.daystack.commons.helpers.APP_ICON_IDS
 import org.daystack.commons.helpers.APP_LAUNCHER_NAME
 import org.daystack.commons.helpers.DARK_GREY
@@ -45,25 +38,11 @@ import org.daystack.commons.helpers.FONT_TYPE_CUSTOM
 import org.daystack.commons.helpers.FONT_TYPE_MONOSPACE
 import org.daystack.commons.helpers.FONT_TYPE_SYSTEM_DEFAULT
 import org.daystack.commons.helpers.FontHelper
-import org.daystack.commons.helpers.MyContentProvider.COL_ACCENT_COLOR
-import org.daystack.commons.helpers.MyContentProvider.COL_APP_ICON_COLOR
-import org.daystack.commons.helpers.MyContentProvider.COL_BACKGROUND_COLOR
-import org.daystack.commons.helpers.MyContentProvider.COL_FONT_NAME
-import org.daystack.commons.helpers.MyContentProvider.COL_FONT_TYPE
-import org.daystack.commons.helpers.MyContentProvider.COL_PRIMARY_COLOR
-import org.daystack.commons.helpers.MyContentProvider.COL_TEXT_COLOR
-import org.daystack.commons.helpers.MyContentProvider.COL_THEME_TYPE
-import org.daystack.commons.helpers.MyContentProvider.FONTS_URI
-import org.daystack.commons.helpers.MyContentProvider.GLOBAL_THEME_CUSTOM
-import org.daystack.commons.helpers.MyContentProvider.GLOBAL_THEME_DISABLED
-import org.daystack.commons.helpers.MyContentProvider.GLOBAL_THEME_SYSTEM
 import org.daystack.commons.helpers.NavigationIcon
 import org.daystack.commons.helpers.SAVE_DISCARD_PROMPT_INTERVAL
 import org.daystack.commons.helpers.isSPlus
-import org.daystack.commons.models.GlobalConfig
 import org.daystack.commons.models.MyTheme
 import org.daystack.commons.models.RadioItem
-import org.daystack.commons.models.isGlobalThemingEnabled
 import java.io.File
 import kotlin.math.abs
 
@@ -92,7 +71,6 @@ class CustomizationActivity : BaseSimpleActivity() {
     private var hasUnsavedChanges = false
     private val predefinedThemes = LinkedHashMap<Int, MyTheme>()
     private var curPrimaryLineColorPicker: LineColorPickerDialog? = null
-    private var globalConfig: GlobalConfig? = null
 
     private val fontFilePicker =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -116,21 +94,7 @@ class CustomizationActivity : BaseSimpleActivity() {
         setupEdgeToEdge(padBottomSystem = listOf(binding.customizationHolder))
 
         initColorVariables()
-        if (canAccessGlobalConfig()) {
-            withGlobalConfig {
-                globalConfig = it
-                baseConfig.isGlobalThemeEnabled = it.isGlobalThemingEnabled()
-                runOnUiThread {
-                    setupThemes()
-                    showOrHideThankYouFeatures()
-                }
-            }
-        } else {
-            setupThemes()
-            baseConfig.isGlobalThemeEnabled = false
-        }
-
-        showOrHideThankYouFeatures()
+        setupThemes()
         originalAppIconColor = baseConfig.appIconColor
         updateLabelColors()
         updateHeaderColors()
@@ -153,8 +117,6 @@ class CustomizationActivity : BaseSimpleActivity() {
             navigationIcon = NavigationIcon.Arrow,
             topBarColor = getColoredMaterialStatusBarColor()
         )
-        showOrHideThankYouFeatures()
-        updateApplyToAllColors()
     }
 
     private fun refreshMenuItems() {
@@ -350,7 +312,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         updateHeaderColors(getCurrentAccentOrPrimaryColor())
         updateBackgroundColor(getCurrentBackgroundColor())
         updateAutoThemeFields()
-        updateApplyToAllColors()
         handleAccentColorLayout()
     }
 
@@ -470,48 +431,10 @@ class CustomizationActivity : BaseSimpleActivity() {
         }
 
         FontHelper.clearCache()
-        baseConfig.isGlobalThemeEnabled = binding.applyToAllSwitch.isChecked
         baseConfig.isSystemThemeEnabled = curSelectedThemeId == THEME_SYSTEM
 
-        if (isThankYouInstalled()) saveThankYouChanges()
         hasUnsavedChanges = false
         if (finishAfterSave) finish() else refreshMenuItems()
-    }
-
-    private fun saveThankYouChanges() {
-        val globalThemeType = when {
-            baseConfig.isGlobalThemeEnabled.not() -> GLOBAL_THEME_DISABLED
-            baseConfig.isSystemThemeEnabled -> GLOBAL_THEME_SYSTEM
-            else -> GLOBAL_THEME_CUSTOM
-        }
-
-        val canFontsBeSynced = isThankYouFontsSupported()
-        updateGlobalConfig(
-            ContentValues().apply {
-                put(COL_THEME_TYPE, globalThemeType)
-                put(COL_TEXT_COLOR, curTextColor)
-                put(COL_BACKGROUND_COLOR, curBackgroundColor)
-                put(COL_PRIMARY_COLOR, curPrimaryColor)
-                put(COL_ACCENT_COLOR, curAccentColor)
-                put(COL_APP_ICON_COLOR, curAppIconColor)
-                if (canFontsBeSynced) {
-                    put(COL_FONT_TYPE, curFontType)
-                    put(COL_FONT_NAME, curFontFileName)
-                }
-            }
-        )
-
-        if (curFontType == FONT_TYPE_CUSTOM && curFontFileName.isNotEmpty() && canFontsBeSynced) {
-            val fontData = FontHelper.getFontData(this, curFontFileName) ?: return
-            val fontUri = FONTS_URI.buildUpon()
-                .appendPath(curFontFileName)
-                .build()
-            try {
-                contentResolver.openOutputStream(fontUri, "w")
-                    ?.use { it.write(fontData) }
-            } catch (_: Exception) {
-            }
-        }
     }
 
     private fun resetColors() {
@@ -522,7 +445,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         refreshMenuItems()
         updateLabelColors(getCurrentTextColor())
         updateHeaderColors(getCurrentAccentOrPrimaryColor())
-        updateApplyToAllColors()
     }
 
     private fun initColorVariables() {
@@ -544,7 +466,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         binding.customizationAccentColor.setFillWithStroke(curAccentColor, backgroundColor)
         binding.customizationBackgroundColor.setFillWithStroke(backgroundColor, backgroundColor)
         binding.customizationAppIconColor.setFillWithStroke(curAppIconColor, backgroundColor)
-        binding.applyToAllSwitch.setTextColor(primaryColor.getContrastColor())
 
         binding.customizationTextColorHolder.setOnClickListener { pickTextColor() }
         binding.customizationBackgroundColorHolder.setOnClickListener { pickBackgroundColor() }
@@ -552,7 +473,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         binding.customizationAccentColorHolder.setOnClickListener { pickAccentColor() }
 
         handleAccentColorLayout()
-        binding.applyToAllHolder.setOnClickListener { applyToAll() }
         binding.customizationAppIconColorHolder.setOnClickListener {
             if (baseConfig.wasAppIconCustomizationWarningShown) {
                 pickAppIconColor()
@@ -606,13 +526,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         RadioGroupDialog(this, items, curFontType) { selected ->
             val selectedType = selected as Int
             if (selectedType == FONT_TYPE_CUSTOM) {
-                if (
-                    resources.getBoolean(R.bool.is_google_play_build)
-                    && !hasThankYouUnlock()
-                ) {
-                    PurchaseThankYouDialog(this)
-                    return@RadioGroupDialog
-                }
                 openFontFilePicker()
             } else {
                 curFontType = selectedType
@@ -689,18 +602,15 @@ class CustomizationActivity : BaseSimpleActivity() {
     private fun setCurrentTextColor(color: Int) {
         curTextColor = color
         updateLabelColors(color)
-        updateApplyToAllColors()
     }
 
     private fun setCurrentBackgroundColor(color: Int) {
         curBackgroundColor = color
         updateBackgroundColor(color)
-        updateApplyToAllColors()
     }
 
     private fun setCurrentPrimaryColor(color: Int) {
         curPrimaryColor = color
-        updateApplyToAllColors()
         updateHeaderColors(color)
     }
 
@@ -793,7 +703,6 @@ class CustomizationActivity : BaseSimpleActivity() {
                 if (hasColorChanged(curAccentColor, color)) {
                     curAccentColor = color
                     colorChanged()
-                    updateApplyToAllColors()
                     updateHeaderColors(curAccentColor)
                     updateTopBarColors(binding.appBar, getCurrentTopBarColor())
                 }
@@ -819,35 +728,6 @@ class CustomizationActivity : BaseSimpleActivity() {
         }
     }
 
-    private fun applyToAll() {
-        when {
-            canAccessGlobalConfig() && binding.applyToAllSwitch.isChecked -> {
-                binding.applyToAllSwitch.isChecked = false
-                updateColorTheme(getCurrentThemeId())
-                saveChanges(false)
-            }
-
-            canAccessGlobalConfig() -> {
-                binding.applyToAllSwitch.isChecked = true
-                updateColorTheme(getCurrentThemeId())
-                saveChanges(false)
-                ConfirmationDialog(
-                    activity = this,
-                    message = "",
-                    messageId = R.string.global_theme_success,
-                    positive = R.string.ok,
-                    negative = 0,
-                    callback = {}
-                )
-            }
-
-            else -> {
-                binding.applyToAllSwitch.isChecked = false
-                PurchaseThankYouDialog(this)
-            }
-        }
-    }
-
     private fun updateLabelColors(textColor: Int = getProperTextColor()) {
         arrayListOf(
             binding.customizationThemeLabel,
@@ -858,9 +738,7 @@ class CustomizationActivity : BaseSimpleActivity() {
             binding.customizationAccentColorLabel,
             binding.customizationAppIconColorLabel,
             binding.customizationFontLabel,
-            binding.customizationFont,
-            binding.applyToAllLabel,
-            binding.applyToAllNote
+            binding.customizationFont
         ).forEach {
             it.setTextColor(textColor)
         }
@@ -869,19 +747,10 @@ class CustomizationActivity : BaseSimpleActivity() {
     private fun updateHeaderColors(primaryColor: Int = getProperPrimaryColor()) {
         arrayListOf(
             binding.settingsThemeAndColorsLabel,
-            binding.settingsFontLabel,
-            binding.settingsAllDaystackAppsLabel
+            binding.settingsFontLabel
         ).forEach {
             it.setTextColor(primaryColor)
         }
-    }
-
-    private fun updateApplyToAllColors() {
-        binding.applyToAllSwitch.setColors(
-            textColor = getCurrentTextColor(),
-            accentColor = getCurrentAccentOrPrimaryColor(),
-            backgroundColor = getCurrentBackgroundColor()
-        )
     }
 
     private fun getCurrentTextColor() = when (binding.customizationTheme.value) {
@@ -914,15 +783,4 @@ class CustomizationActivity : BaseSimpleActivity() {
     }
 
     private fun getMaterialYouString() = getString(R.string.system_default)
-
-    private fun showOrHideThankYouFeatures() {
-        val showThankYouFeatures = canAccessGlobalConfig()
-                || resources.getBoolean(R.bool.is_google_play_build)
-        binding.applyToAllNote.beVisibleIf(!canAccessGlobalConfig())
-        binding.applyToAllHolder.beVisibleIf(showThankYouFeatures)
-        binding.applyToAllDivider.root.beVisibleIf(showThankYouFeatures)
-        binding.settingsAllDaystackAppsLabel.beVisibleIf(showThankYouFeatures)
-        binding.applyToAllSwitch.isChecked = baseConfig.isGlobalThemeEnabled
-        updateApplyToAllColors()
-    }
 }

@@ -16,7 +16,6 @@ import org.daystack.commons.extensions.getAppIconColors
 import org.daystack.commons.extensions.getInternalStoragePath
 import org.daystack.commons.extensions.isAppInstalledOnSDCard
 import org.daystack.commons.extensions.random
-import org.daystack.commons.extensions.showAutomaticSupportPromptIfEligible
 import org.daystack.commons.extensions.toggleAppIconColor
 import org.daystack.commons.extensions.updateSDCardPath
 import org.daystack.commons.helpers.isOreoMr1Plus
@@ -59,7 +58,6 @@ fun ComponentActivity.appLaunchedCompose(
     }
 
     baseConfig.appRunCount++
-    showAutomaticSupportPromptIfEligible()
 }
 
 fun ComponentActivity.checkWhatsNewCompose(releases: List<Release>, currVersion: Int, showWhatsNewDialog: (List<Release>) -> Unit) {
@@ -76,20 +74,6 @@ fun ComponentActivity.checkWhatsNewCompose(releases: List<Release>, currVersion:
     }
 
     baseConfig.lastVersion = currVersion
-}
-
-const val DEVELOPER_PLAY_STORE_URL = "https://play.google.com/store/apps/dev?id=7297838378654322558"
-const val FAKE_VERSION_APP_LABEL =
-    "You are using a fake version of the app. For your own safety download the original one from the daystack repository. Thanks"
-
-fun Context.fakeVersionCheck(
-    showConfirmationDialog: () -> Unit
-) {
-    if (!packageName.startsWith("org.daystack.", true)) {
-        if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
-            showConfirmationDialog()
-        }
-    }
 }
 
 fun ComponentActivity.appOnSdCardCheckCompose(

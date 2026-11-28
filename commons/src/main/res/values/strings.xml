@@ -380,15 +380,8 @@
     <string name="undo_changes_confirmation">Are you sure you want to undo your changes?</string>
     <string name="cannot_be_undone">This action cannot be undone.</string>
     <string name="save_before_closing">You have unsaved changes. Save before exit?</string>
-    <string name="apply_to_all_apps">Apply theme to all daystack Apps</string>
     <string name="app_icon_color_warning">Caution: Certain launchers may not handle app icon customization correctly. If the icon disappears, attempt launching the app through Google Play or a widget, if accessible.
         After launching, restore the default green icon color #106D1F. In extreme cases, reinstalling the app may be necessary.</string>
-    <string name="global_theme_success">The current theme has been successfully applied to all daystack apps. Any future changes to this theme will be synced automatically.</string>
-    <string name="purchase_thank_you">
-        <![CDATA[
-            Please purchase <a href="https://play.google.com/store/apps/details?id=org.daystack.thankyou">daystack Thank You</a> to use this feature and support development. Thank you!
-        ]]>
-    </string>
 
     <!-- Themes -->
     <string name="light_theme">Light</string>
@@ -687,8 +680,6 @@
 
     <!-- Settings -->
     <string name="settings">Settings</string>
-    <string name="purchase_simple_thank_you">Purchase daystack Thank You</string>
-    <string name="requires_thank_you">Requires daystack Thank You</string>
     <string name="enables_more_customization">Enables more customization</string>
     <string name="general_settings">General</string>
     <string name="color_customization">Look &amp; feel</string>
@@ -898,13 +889,6 @@
     <string name="website_label">For the source codes visit</string>
     <string name="email_label">Send your feedback or suggestions to</string>
     <string name="known_issues">Known issues</string>
-    <string name="more_daystack_apps">More daystack apps</string>
-    <string name="invite_friends">Invite friends</string>
-    <string name="share_text">Hey, come check out %1$s at %2$s</string>
-    <string name="invite_via">Invite via</string>
-    <string name="rate_this_app">Rate this app</string>
-    <string name="rate_app_prompt">Enjoying the app? Please rate it on Google Play.</string>
-    <string name="donate">Donate</string>
     <string name="follow_us">Follow us</string>
     <string name="copyright">v %1$s\nCopyright © daystack %2$d</string>
     <string name="support">Support</string>
@@ -918,16 +902,10 @@
     <string name="additional_info">Additional info</string>
     <string name="app_version">App version: %s</string>
     <string name="device_os">Device OS: %s</string>
-    <string name="donate_short">Enjoying daystack? Support the development of our ad-free apps by purchasing &lt;a href="https://play.google.com/store/apps/details?id=org.daystack.thankyou"&gt;daystack Thank You&lt;/a&gt;. It\'ll also enable custom fonts and shared customization across daystack apps. Thank you for your support!</string>
-    <string name="donation_prompt">If you enjoy using this app, please consider supporting daystack\'s development.</string>
-    <string name="purchase">Purchase</string>
-    <string name="update_thank_you">Please update daystack Thank You to the latest version</string>
     <string name="before_asking_question_read_faq">Before you ask a question, please check the app settings and read the Frequently Asked Questions first. Maybe the solution is there.</string>
     <string name="make_sure_latest">Also make sure that you are using the latest app version.</string>
     <string name="read_it">Read it</string>
     <string name="read_faq">Read FAQ</string>
-    <string name="thank_you">Thank you</string>
-    <string name="all_daystack_apps">All daystack apps</string>
 
     <!-- New app (do not translate anything on the 4th line) -->
     <string name="new_app">
@@ -958,20 +936,8 @@
     <string name="music_player_short">Music Player</string>
     <string name="notes_short">Notes</string>
     <string name="sms_messenger_short">SMS Messenger</string>
-    <string name="thank_you_short">Thank You</string>
     <string name="voice_recorder_short">Voice Recorder</string>
-    <string name="sideloaded_app">
-        <![CDATA[
-            It looks like your app version is corrupt. Please download the original version <a href="%s">here</a>.
-        ]]>
-    </string>
 
-    <!-- Donations -->
-    <string name="donate_to_daystack">Donate to daystack</string>
-    <string name="platforms">Platforms</string>
-    <string name="little_to_no_fee">Little to no fee</string>
-    <string name="fee_up_to_pct">Up to %1$d%% fee</string>
-    <string name="cryptocurrency">Cryptocurrency</string>
 
     <!-- Feature removal -->
     <string name="badge_deprecated">(deprecated)</string>
@@ -983,13 +949,6 @@
     <string name="faq_1_title_commons">How come I don\'t see this apps widget on the list of widgets?</string>
     <string name="faq_1_text_commons">It is most likely because you moved the app on an SD card. There is an Android system limitation which hides the given app widgets
         in that case. The only solution is to move the app back onto the Internal Storage via your device settings.</string>
-    <string name="faq_2_title_commons">I want to support you, but I cannot donate money. Is there anything else I can do?</string>
-    <string name="faq_2_text_commons">
-        <![CDATA[
-            Yes, of course. You can spread the word about the apps or give good feedback and ratings. You can also help by translating the apps in a new language, or just update some existing translations.
-            The guide to translating is at <a href="https://github.com/n1th1n-19/phone">this website</a>.
-        ]]>
-    </string>
     <string name="faq_3_title_commons">I deleted some files by mistake, how can I recover them?</string>
     <string name="faq_3_text_commons">Sadly, you cannot. Files are deleted instantly after the confirmation dialog, there is no trashbin available.</string>
     <string name="faq_4_title_commons">I don\'t like the widget colors, can I change them?</string>
@@ -1005,8 +964,6 @@
     <string name="faq_9_text_commons">There are multiple ways of doing that. The first one is starting the selection mode by long pressing one item, then short clicking on others to select them. The second way is similar to selecting items on PCs with a mouse,
         just start the selection mode by long pressing one item, then with your finger still down drag it across other items for selecting. The third way of selecting multiple items is long pressing one item, then long pressing another one and everything in between gets selected. If you
         want to select all items, just long press one item, then click at the selected item counter at the top left corner. That will select or unselect all everything.</string>
-    <string name="faq_10_title_commons">I have purchased the app, but I cannot download it on another device.</string>
-    <string name="faq_10_text_commons">Try clearing your Google Play app cache and restarting your device. It is some Google Play glitch, not really related to the app itself.</string>
 
     <!-- Contributors -->
     <string name="contributors">Contributors</string>
