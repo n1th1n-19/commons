@@ -5,9 +5,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.content.res.Configuration
 import android.view.LayoutInflater
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.isVisible
-import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.MaterialToolbar
 import org.daystack.commons.R
 import org.daystack.commons.activities.BaseSimpleActivity
@@ -62,8 +60,6 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
     }
 
-    private var currentCollapse = 0
-
     /**
      * Shows a large title above the search field (DESIGN.md 3.1). Pass null to hide it.
      * On tall portrait screens the block keeps empty space above the title so the title and
@@ -79,40 +75,15 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         val isTall = resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT &&
             dm.heightPixels / dm.density >= 640
         binding.largeTitleBlock.minimumHeight = if (hasTitle && isTall) (dm.heightPixels * 0.22f).toInt() else 0
-        if (!hasTitle) applyCollapse(0)
     }
 
-    /** How far the large title can collapse, in pixels. 0 when there is no large title. */
-    fun collapseRange(): Int = if (binding.largeTitleBlock.isVisible) binding.largeTitleBlock.height else 0
+    /**
+     * The list under the header scrolls it through the coordinator layout's nested scrolling:
+     * the title block scrolls away first and snaps open or closed, the search field stays pinned.
+     */
+    fun collapseNow() = setExpanded(false, true)
 
-    fun collapseOffset(): Int = currentCollapse
-
-    /** Call with the absolute scroll offset of the list under the header. */
-    fun onListScrolled(listScrollY: Int) {
-        applyCollapse(listScrollY.coerceIn(0, collapseRange()))
-    }
-
-    /** Pixels the list should scroll to settle fully open (negative) or fully collapsed (positive). */
-    fun snapDelta(): Int {
-        val range = collapseRange()
-        val offset = currentCollapse
-        return when {
-            offset <= 0 || offset >= range -> 0
-            offset * 2 < range -> -offset
-            else -> range - offset
-        }
-    }
-
-    fun collapseNow() = applyCollapse(collapseRange())
-
-    fun expandNow() = applyCollapse(0)
-
-    private fun applyCollapse(offset: Int) {
-        currentCollapse = offset
-        val params = layoutParams as? CoordinatorLayout.LayoutParams ?: return
-        val behavior = params.behavior as? AppBarLayout.Behavior ?: return
-        behavior.topAndBottomOffset = -offset
-    }
+    fun expandNow() = setExpanded(true, true)
 
     fun focusView() {
         binding.topToolbarSearch.requestFocus()

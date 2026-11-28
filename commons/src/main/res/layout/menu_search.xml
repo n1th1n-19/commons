@@ -16,7 +16,7 @@
         android:paddingEnd="@dimen/activity_margin"
         android:paddingBottom="@dimen/small_margin"
         android:visibility="gone"
-        app:layout_scrollFlags="scroll"
+        app:layout_scrollFlags="scroll|snap"
         tools:visibility="visible">
 
         <org.daystack.commons.views.MyTextView
