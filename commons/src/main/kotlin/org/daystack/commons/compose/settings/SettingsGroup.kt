@@ -1,6 +1,10 @@
 package org.daystack.commons.compose.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.colorResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.*
@@ -23,7 +27,15 @@ fun SettingsGroup(
         if (title != null) {
             SettingsGroupTitle(title = title)
         }
-        content()
+        // Rounded card on the grouped background, DESIGN.md 3.2
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(colorResource(org.daystack.commons.R.color.ds_bg_card)),
+            content = content
+        )
     }
 }
 
@@ -38,8 +50,9 @@ fun SettingsGroupTitle(
             .padding(horizontal = SimpleTheme.dimens.padding.extraLarge),
         contentAlignment = Alignment.CenterStart
     ) {
-        val primary = SimpleTheme.colorScheme.primary
-        val titleStyle = SimpleTheme.typography.headlineMedium.copy(color = primary)
+        val titleStyle = SimpleTheme.typography.headlineMedium.copy(
+            color = colorResource(org.daystack.commons.R.color.ds_label_secondary)
+        )
         ProvideTextStyle(value = titleStyle) { title() }
     }
 }

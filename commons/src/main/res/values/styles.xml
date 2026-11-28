@@ -126,7 +126,7 @@
 
     <style name="ShapeAppearance.App.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">@dimen/material_dialog_corner_radius</item>
+        <item name="cornerSize">@dimen/ds_radius_dialog</item>
     </style>
 
     <style name="ActionMenuOverflowIcon" parent="@style/Widget.AppCompat.ActionButton.Overflow">

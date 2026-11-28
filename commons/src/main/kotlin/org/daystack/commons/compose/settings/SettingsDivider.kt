@@ -1,7 +1,9 @@
 package org.daystack.commons.compose.settings
 
 import androidx.compose.material3.DividerDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import org.daystack.commons.compose.theme.SimpleTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,7 +18,8 @@ fun SettingsHorizontalDivider(
     color: Color = divider_grey,
     thickness: Dp = DividerDefaults.Thickness,
 ) {
-    HorizontalDivider(modifier = modifier, color = color, thickness = thickness)
+    // daystack: groups are rounded cards, so the full-width rule between groups is gone
+    Spacer(modifier = modifier.height(SimpleTheme.dimens.padding.small))
 }
 
 
