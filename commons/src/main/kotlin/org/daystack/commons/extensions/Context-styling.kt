@@ -76,7 +76,8 @@ fun Context.getProperStatusBarColor() = when {
 fun Context.getColoredMaterialStatusBarColor(): Int {
     return when {
         isDynamicTheme() -> resources.getColor(R.color.you_status_bar_color, theme)
-        else -> getProperPrimaryColor()
+        // daystack: the scrolled bar is a surface, not an accent-colored band
+        else -> getProperBackgroundColor()
     }
 }
 

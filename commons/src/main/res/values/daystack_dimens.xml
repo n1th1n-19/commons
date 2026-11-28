@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- daystack shape and type tokens. See DESIGN.md. -->
+<resources>
+    <dimen name="ds_radius_card">12dp</dimen>
+    <dimen name="ds_radius_field">10dp</dimen>
+    <dimen name="ds_radius_alert">14dp</dimen>
+    <dimen name="ds_text_large_title">34sp</dimen>
+    <dimen name="ds_text_subhead">15sp</dimen>
+</resources>

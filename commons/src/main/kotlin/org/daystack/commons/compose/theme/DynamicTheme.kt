@@ -223,7 +223,6 @@ fun getTheme(context: Context, materialYouTheme: Theme.SystemDefaultMaterialYou)
                 -13154481 -> md_blue_grey_800
                 -14273992 -> md_blue_grey_900
 
-                -1 -> md_grey_black_dark
                 -1118482 -> md_grey_200
                 -2039584 -> md_grey_300
                 -4342339 -> md_grey_400
@@ -231,9 +230,8 @@ fun getTheme(context: Context, materialYouTheme: Theme.SystemDefaultMaterialYou)
                 -9079435 -> md_grey_600
                 -10395295 -> md_grey_700
                 -12434878 -> md_grey_800
-                -16777216 -> md_grey_black_dark
 
-                else -> md_green_900
+                else -> Color(primaryColorInt)
             }
             Theme.Custom(
                 primaryColorInt = customPrimaryColor.toArgb(),

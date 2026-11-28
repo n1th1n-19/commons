@@ -5,6 +5,39 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
+    <LinearLayout
+        android:id="@+id/large_title_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="bottom"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/activity_margin"
+        android:paddingTop="@dimen/medium_margin"
+        android:paddingEnd="@dimen/activity_margin"
+        android:paddingBottom="@dimen/small_margin"
+        android:visibility="gone"
+        app:layout_scrollFlags="scroll"
+        tools:visibility="visible">
+
+        <org.daystack.commons.views.MyTextView
+            android:id="@+id/ds_large_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:letterSpacing="-0.02"
+            android:textSize="@dimen/ds_text_large_title"
+            android:textStyle="bold"
+            tools:text="Recents" />
+
+        <org.daystack.commons.views.MyTextView
+            android:id="@+id/ds_large_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/ds_text_subhead"
+            android:visibility="gone"
+            tools:text="3 missed calls" />
+    </LinearLayout>
+
     <FrameLayout
         android:id="@+id/search_bar_container"
         android:layout_width="match_parent"
