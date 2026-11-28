@@ -127,7 +127,7 @@ internal fun AboutSection(
         TwoLinerTextItem(
             click = onBasedOnClick,
             text = stringResource(id = R.string.based_on_fossify),
-            icon = R.drawable.ic_contact_support_outline_vector
+            icon = R.drawable.ic_info_outline_vector
         )
         SettingsHorizontalDivider()
     }

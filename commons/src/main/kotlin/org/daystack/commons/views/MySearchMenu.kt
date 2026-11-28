@@ -91,7 +91,6 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
 
     private fun openSearch() {
         isSearchOpen = true
-        collapseNow()
         onSearchOpenListener?.invoke()
         binding.topToolbarSearchIcon.setImageResource(R.drawable.ic_arrow_left_vector)
         binding.topToolbarSearchIcon.contentDescription = resources.getString(R.string.back)
