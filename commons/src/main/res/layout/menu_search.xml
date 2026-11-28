@@ -61,6 +61,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_centerVertical="true"
+                android:minWidth="48dp"
                 android:contentDescription="@string/search"
                 android:paddingStart="@dimen/activity_margin"
                 android:paddingEnd="0dp"
